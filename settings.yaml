@@ -1,0 +1,51 @@
+# =============================================================
+#  DUKAAN KI SETTINGS
+#  Sirf ":" ke baad wala hissa badlein. Quotes " " rehne dein.
+# =============================================================
+
+dukaan_ka_naam: "Sara's Jewelry"
+whatsapp_number: "0318-1157115"
+
+# Ye line har caption mein jaayegi
+delivery: "📦 Poore Pakistan mein delivery"
+
+# Order par banane mein kitne din lagte hain
+banane_ke_din: "5-7"
+
+# Photo ke kone mein dukaan ka naam likha ho? (true = haan, false = nahi)
+photo_par_naam: true
+
+# -------------------------------------------------------------
+#  PRODUCT KI QISAMEIN
+#  "folder" ka naam bilkul Google Drive wale folder jaisa ho.
+#  Har din agli qisam ki baari aati hai, isi tarteeb se.
+#  Drive mein koi naya folder banayein jo yahan nahi likha,
+#  wo bhi khud shamil ho jayega (aam hashtags ke saath).
+#
+#  Photo ka naam:  dil-keychain-350.jpg        (naam + price)
+#  Tayyar maal:    dil-keychain-350-ready.jpg  ("ready" = foran bhej sakte hain)
+# -------------------------------------------------------------
+qisamein:
+  - folder: "Keychains"
+    hashtags: "#beadedkeychain #handmadekeychain #keychains #sarasjewelry #handmadeinpakistan"
+  - folder: "Bracelets"
+    hashtags: "#beadedbracelet #handmadebracelet #bracelets #sarasjewelry #handmadeinpakistan"
+  - folder: "Earrings"
+    hashtags: "#beadedearrings #handmadeearrings #earrings #sarasjewelry #handmadeinpakistan"
+  - folder: "Bags"
+    hashtags: "#beadedbag #pearlbag #handmadebag #sarasjewelry #handmadeinpakistan"
+
+# Jo folder upar nahi likha, us ke liye ye hashtags
+aam_hashtags: "#handmade #beadwork #beadedjewelry #handmadeinpakistan #smallbusinesspakistan"
+
+# -------------------------------------------------------------
+#  WEBSITE
+# -------------------------------------------------------------
+website:
+  tagline: "Haath se bani, pyaar se piroi gayi"
+  about: "Hamari har cheez ghar par, haathon se, ek ek moti piro kar banti hai. Aap order karte hain, phir hum khaas aap ke liye banate hain. Is liye har piece thora sa alag aur sirf aapka hota hai."
+  advance: "Order pakka karne ke liye advance JazzCash, Easypaisa ya bank se. Baqi raqam delivery par."
+  delivery_charges: "Delivery charges sheher ke hisaab se, order par bata diye jaate hain."
+  instagram: ""             # jaise: "https://instagram.com/aapki_dukaan"
+  facebook: "https://www.facebook.com/profile.php?id=61596894338323"
+  link: ""                  # website ban jaye to uska link (WhatsApp preview ke liye)

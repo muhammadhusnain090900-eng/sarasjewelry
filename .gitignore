@@ -1,0 +1,22 @@
+# Chaabiyan (kabhi GitHub par na jayein)
+secrets.local.env
+*.json.key
+service-account*.json
+keys/
+
+# Banne wali cheezein
+output/
+__pycache__/
+*.pyc
+.venv/
+
+# Website (GitHub par khud banti hai)
+site/
+.claude/
+preview-photos/
+
+# Sirf is computer ke liye (public GitHub par nahi)
+NEXT_STEPS.md
+FB-INSTA-KHUD-KARO.txt
+reference/
+state/

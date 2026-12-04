@@ -1,0 +1,133 @@
+==========================================================
+  HANDMADE DUKAAN: EK DAFA KA SETUP
+  (Website + roz Instagram/Facebook post)
+==========================================================
+Setup ke baad aapka kaam sirf ye hoga: phone se photo Google Drive
+folder mein daalna. Phir:
+  - Wo photo khud aapki WEBSITE par lag jayegi (6 ghante ke andar)
+  - Har subah taqreeban 8 baje Instagram aur Facebook par post khud lagegi
+  - Customer website par "Order karein" dabayega to WhatsApp par
+    product ka naam aur code khud likha aayega
+
+Waqt: 1-2 ghante, sirf ek dafa.
+Har qadam ke baad Claude ko bata dein. Atak jayen to screenshot bhejein.
+Passwords, chaabiyan (keys/tokens) aur card AAP khud daalenge.
+
+
+----------------------------------------------------------
+QADAM 1: Instagram aur Facebook Page (phone se)
+----------------------------------------------------------
+1. Dukaan ke naam se Facebook Page banayein (agar pehle se nahi hai).
+2. Instagram > Settings > "Account type and tools" >
+   "Switch to professional account" > Business.
+3. Instagram ko Facebook Page se jorein:
+   Instagram > Edit profile > Page > apna Facebook Page chunein.
+
+
+----------------------------------------------------------
+QADAM 2: Google Drive mein photos ka folder
+----------------------------------------------------------
+1. drive.google.com par naya folder banayein: "Jewellery Photos".
+2. Iske andar har qisam ka alag folder: Keychains, Bracelets, Earrings, Bags.
+   Naam bilkul settings.yaml jaise rakhein. Koi aur qisam ho to uska
+   naya folder bana dein, system khud shamil kar lega.
+3. Photo ka naam aisa rakhein:   dil-keychain-350.jpg   (naam + price)
+   Pehle se tayyar maal:          dil-keychain-350-ready.jpg
+   ("ready" likhne se website par "Tayyar hai" likha aayega,
+    warna "5-7 din mein tayyar".)
+   Naam na badal sakein to waise hi daal dein. Website aur caption mein
+   "Handmade Keychains" aur "Qeemat WhatsApp par" aa jayega.
+   Sirf anti ki apni banayi hui cheezon ki apni photos daalein.
+4. "Jewellery Photos" folder kholein. Browser ke upar address mein
+   ".../folders/" ke baad jo lamba code hai, wo copy karein.
+   Ye FOLDER ID hai.
+
+
+----------------------------------------------------------
+QADAM 3: Google Cloud (system ko Drive parhne ki ijazat)
+----------------------------------------------------------
+1. console.cloud.google.com kholein (usi Gmail se jiski Drive hai).
+2. Upar "Select a project" > "New project" > naam: jewellery-auto > Create.
+3. Upar search mein "Google Drive API" likhein > Enable.
+4. Search mein "Service accounts" > "Create service account" >
+   naam: post-bot > Done.
+5. Us service account par click > "Keys" > "Add key" > "Create new key" > JSON.
+   Ek .json file download hogi. Ise "Jewellery-Auto\keys" folder mein rakh dein.
+6. Service account ki email copy karein (post-bot@....iam.gserviceaccount.com).
+7. Google Drive > "Jewellery Photos" folder > Share > ye email daalein >
+   "Viewer" > Send.
+8. "Jewellery-Auto\secrets.local.env" ko Notepad mein kholein:
+     GDRIVE_FOLDER_ID=   ke aage folder ID likhein
+     GDRIVE_SA_JSON=keys/   ke aage JSON file ka poora naam likhein
+   Save karein (Ctrl+S).
+
+
+----------------------------------------------------------
+QADAM 4: Meta app (system ko post karne ki ijazat)
+----------------------------------------------------------
+1. developers.facebook.com > Facebook se login > "My Apps" > "Create App".
+2. Naam: Jewellery Post. "Use case" poochhe to "Other", phir app type "Business".
+   (Meta kabhi kabhi buttons ke naam badal deta hai. Atak jayen to screenshot bhejein.)
+3. App banne ke baad: "App settings" > "Basic". Yahan App ID aur App Secret hain.
+4. developers.facebook.com/tools/explorer kholein (Graph API Explorer):
+   - "Meta App" mein apni app chunein.
+   - "User or Page" mein "User Token".
+   - "Permissions" mein ye sab add karein:
+       pages_show_list, pages_read_engagement, pages_manage_posts,
+       instagram_basic, instagram_content_publish, business_management
+   - "Generate Access Token" > apna Page aur Instagram chunein > Allow.
+   - Jo token bane, usay copy karein.
+5. "Jewellery-Auto" folder mein META-SETUP.bat par double-click karein.
+   App ID, App Secret aur token paste karein. Secret aur token paste karte
+   waqt screen par nazar nahi aayenge, ye theek hai.
+   Ye chaabiyan khud secrets.local.env mein likh dega.
+6. CHECK-SETUP.bat chalayein. Sab theek aaye to TEST-POST.bat chala kar
+   photo aur caption dekh lein. TEST-POST koi post nahi lagata.
+
+
+----------------------------------------------------------
+QADAM 5: GitHub (website + roz subah khud chalane ke liye)
+----------------------------------------------------------
+1. github.com par free account banayein.
+   USERNAME dukaan ke naam par rakhein (jaise: noorhandmade), kyunke
+   website ka link yahi banega:  https://noorhandmade.github.io
+2. "New repository" > naam bilkul:  USERNAME.github.io
+   (jaise: noorhandmade.github.io) > PUBLIC chunein > Create.
+   PUBLIC kyun? Free website sirf public repository se banti hai.
+   Ismein sirf code hota hai. Chaabiyan Secrets mein chhupi rehti hain
+   (step 4) aur kisi ko nazar nahi aatin.
+3. Claude ko batayein. Claude code upload karega. Pehli dafa browser
+   GitHub login maangega, wo aap karenge.
+4. Repository > Settings > "Secrets and variables" > "Actions" >
+   "New repository secret". Ye 5 secrets banayein:
+     GDRIVE_FOLDER_ID   = folder ID
+     GDRIVE_SA_JSON     = JSON file Notepad mein khol kar uska POORA text
+     META_PAGE_ID       = secrets.local.env se
+     META_PAGE_TOKEN    = secrets.local.env se
+     META_IG_USER_ID    = secrets.local.env se
+5. Website chalu karein: Repository > Settings > "Pages" >
+   "Source" mein "GitHub Actions" chunein.
+   Phir "Actions" > "Website" > "Run workflow".
+   2-3 minute baad https://USERNAME.github.io par aapki dukaan khul jayegi.
+   Ye link Claude ko bata dein (settings mein likh dega) aur
+   Instagram/Facebook ke bio mein laga dein.
+6. Post ka test: Repository > "Actions" > "Roz ki post" > "Run workflow"
+   (test wala tick laga rehne dein). Hara nishaan = sab theek.
+   Neeche "aaj-ki-post" download kar ke photo aur caption dekh lein.
+7. Pehli asal post: "Run workflow" > test wala tick HATA kar chalayein.
+   Instagram aur Facebook check karein.
+   Kisi aur ke phone se bhi dekhein ke Facebook post nazar aa rahi hai.
+   Agar sirf aapko nazar aaye to Meta app ko "Live" karna hoga.
+   Claude is mein madad karega.
+8. Bas! Ab sab khud chalega.
+
+
+----------------------------------------------------------
+ROZ KA KAAM
+----------------------------------------------------------
+Sirf phone se Google Drive ke qisam wale folder mein photo daalein.
+- Website par 6 ghante ke andar khud aa jayegi.
+- Koi item bik jaye aur dobara na banna ho: uski photo Drive se nikal dein.
+- Post fail ho to GitHub aapko email bhejega. Woh email Claude ko dikha dein.
+- GitHub kabhi kabhi 5-20 minute der se chalata hai, is liye post
+  taqreeban 8 baje lagegi, bilkul 8:00 nahi.

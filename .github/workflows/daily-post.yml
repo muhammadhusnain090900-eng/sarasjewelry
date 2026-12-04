@@ -1,0 +1,78 @@
+name: Roz ki post
+
+on:
+  schedule:
+    # 2:55 UTC = 7:55 AM Pakistan. GitHub aksar kuch minute der se chalata hai,
+    # is liye post taqreeban 8 baje lagti hai.
+    - cron: "55 2 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Sirf test? (tick = post nahi lagegi, sirf tayyar hogi)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Zaroori cheezein install
+        run: pip install -r requirements.txt
+
+      - name: Post tayyar karo aur lagao
+        env:
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          TEST_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+        run: |
+          if [ -z "$META_PAGE_TOKEN" ]; then
+            echo "Meta (Facebook/Instagram) ki chaabi abhi nahi lagi: aaj post nahi lagi. Setup ke baad khud chalegi."
+            exit 0
+          fi
+          SRC=""
+          if [ -z "$GDRIVE_FOLDER_ID" ]; then
+            echo "Google Drive abhi nahi juda: photos/ folder se post ban rahi hai"
+            SRC="--local photos"
+          fi
+          if [ "$TEST_ONLY" = "true" ]; then
+            python -m src.daily --dry-run $SRC
+          else
+            python -m src.daily $SRC
+          fi
+
+      - name: Tayyar post ki copy (Actions page se download)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aaj-ki-post
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: History save karo
+        if: always()
+        run: |
+          git config user.name "post-bot"
+          git config user.email "post-bot@users.noreply.github.com"
+          git add state/history.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Roz ki post: $(TZ=Asia/Karachi date +%F)"
+          git push
