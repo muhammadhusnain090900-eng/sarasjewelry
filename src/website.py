@@ -74,31 +74,31 @@ def collect(source, settings, img_dir):
 
 
 def order_text(prod):
-    lines = ["Assalam o Alaikum! Mujhe ye order karna hai:", prod["name"], f"Code: {prod['code']}"]
+    lines = ["Assalam o Alaikum! I would like to order:", prod["name"], f"Code: {prod['code']}"]
     if prod["price"]:
         lines.append(f"Price: Rs {prod['price']:,}")
-    lines.append("Rang / tafseel: ")
+    lines.append("Colour / details: ")
     return "\n".join(lines)
 
 
 def render(products, categories, settings, shop):
     site, days = settings["website"], settings["banane_ke_din"]
     num = wa_number(settings["whatsapp_number"])
-    wa_hello = wa_link(num, f"Assalam o Alaikum! {shop} ke baare mein poochna tha.")
+    wa_hello = wa_link(num, f"Assalam o Alaikum! I have a question about {shop}.")
     tagline = site["tagline"]
     year = datetime.now(TZ).year
 
     cards = []
     for p in products:
-        price = f"Rs {p['price']:,}" if p["price"] else "Qeemat WhatsApp par"
-        making = "Tayyar hai, foran bhej denge" if p["ready"] else f"Order par haath se banega: {days} din"
-        badge = ('<span class="badge ready">Tayyar hai</span>' if p["ready"]
-                 else f'<span class="badge">{e(days)} din mein tayyar</span>')
+        price = f"Rs {p['price']:,}" if p["price"] else "Price on WhatsApp"
+        making = "Ready to ship right away" if p["ready"] else f"Handmade to order: ready in {days} days"
+        badge = ('<span class="badge ready">Ready to ship</span>' if p["ready"]
+                 else f'<span class="badge">Ready in {e(days)} days</span>')
         wa = wa_link(num, order_text(p))
         cards.append(f"""
       <article class="card" data-cat="{e(p['category'])}" data-name="{e(p['name'])}" data-price="{e(price)}"
                data-making="{e(making)}" data-code="{e(p['code'])}" data-img="{e(p['img'])}" data-wa="{e(wa)}">
-        <button class="card-img" type="button" aria-label="Bari photo: {e(p['name'])}">
+        <button class="card-img" type="button" aria-label="View larger photo: {e(p['name'])}">
           <img src="{e(p['img'])}" alt="{e(p['name'])}" width="{IMG_W}" height="{IMG_H}" loading="lazy">
           {badge}
         </button>
@@ -108,14 +108,14 @@ def render(products, categories, settings, shop):
             <p class="cat">{e(p['category'])}</p>
             <p class="price{'' if p['price'] else ' ask'}">{e(price)}</p>
           </div>
-          <a class="btn btn-line" href="{e(wa)}" target="_blank" rel="noopener">{WA_ICON} Order karein</a>
+          <a class="btn btn-line" href="{e(wa)}" target="_blank" rel="noopener">{WA_ICON} Order now</a>
         </div>
       </article>""")
 
     chips = ""
     if len(categories) > 1:
-        chips = '<div class="chips" role="group" aria-label="Qisam chunein">' + \
-            '<button class="chip" type="button" data-cat="all" aria-pressed="true">Sab</button>' + \
+        chips = '<div class="chips" role="group" aria-label="Choose a category">' + \
+            '<button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>' + \
             "".join(f'<button class="chip" type="button" data-cat="{e(c)}" aria-pressed="false">{e(c)}</button>'
                     for c in categories) + "</div>"
 
@@ -158,12 +158,12 @@ def render(products, categories, settings, shop):
                 f'<span>{len(items)} design{"s" if len(items) != 1 else ""} <i aria-hidden="true">&rarr;</i></span>'
                 f'</span></a>')
         shop_cats = f"""
-<section class="block shop-cats" id="qisamein">
+<section class="block shop-cats" id="categories">
   <div class="wrap">
     <div class="center-head">
-      <span class="pill">Shop by category</span>
-      <h2>Qisam chunein</h2>
-      <p class="sub">Jis qisam par click karein, neeche sirf wohi designs nazar aayenge.</p>
+      <span class="pill">Categories</span>
+      <h2>Shop by category</h2>
+      <p class="sub">Tap a category to see only those designs.</p>
     </div>
     <div class="cat-grid cols-{cols}">{"".join(tiles)}</div>
   </div>
@@ -176,20 +176,20 @@ def render(products, categories, settings, shop):
         og_image = f'<meta property="og:image" content="{e(site["link"].rstrip("/") + "/" + hero_imgs[0]["img"])}">'
 
     faq = [
-        ("Order ke baad kitne din lagte hain?",
-         f"Har piece order par haath se banta hai, is mein {days} din lagte hain. Phir courier 2-3 din mein ghar pohancha deta hai. "
-         "Jis cheez par 'Tayyar hai' likha ho, wo foran bhej di jaati hai."),
-        ("Advance kyun lete hain?",
-         (site["advance"] + " ").strip() + " Kyunke har piece khaas aap ke liye banaya jata hai."),
-        ("Kya rang badal sakte hain?",
-         "Ji haan, zyada tar designs aap ki pasand ke rang mein ban jaate hain. Order karte waqt WhatsApp par bata dein."),
-        ("Delivery charges kitne hain?",
-         site["delivery_charges"] or "Order par sheher ke hisaab se bata diye jaate hain."),
+        ("How long does an order take?",
+         f"Every piece is handmade to order, which takes {days} days. The courier then delivers in 2-3 days. "
+         "Pieces marked 'Ready to ship' are sent right away."),
+        ("Why do you take an advance?",
+         (site["advance"] + " ").strip() + " Every piece is made especially for you."),
+        ("Can I choose the colours?",
+         "Yes, most designs can be made in the colours you like. Just tell us on WhatsApp when you order."),
+        ("What are the delivery charges?",
+         site["delivery_charges"] or "Delivery charges depend on your city and are shared when you order."),
     ]
     faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
 
-    grid = "".join(cards) if cards else '<p class="empty">Nayi collection jald aa rahi hai.</p>'
-    about = site["about"] or "Har cheez ghar par, haathon se banti hai."
+    grid = "".join(cards) if cards else '<p class="empty">New collection coming soon.</p>'
+    about = site["about"] or "Every piece is handmade at home."
 
     return f"""<!doctype html>
 <html lang="en">
@@ -197,7 +197,7 @@ def render(products, categories, settings, shop):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(shop)} | {e(tagline)}</title>
-<meta name="description" content="{e(shop)}: {e(tagline)}. Order par haath se bani cheezein, WhatsApp par order.">
+<meta name="description" content="{e(shop)}: {e(tagline)}. Handmade to order, order on WhatsApp.">
 <meta property="og:title" content="{e(shop)}">
 <meta property="og:description" content="{e(tagline)}">
 {og_image}
@@ -212,8 +212,8 @@ def render(products, categories, settings, shop):
     <a class="brand" href="#">{e(shop)}</a>
     <nav aria-label="Menu">
       <a href="#collection">Collection</a>
-      <a href="#order">Order kaise karein</a>
-      <a href="#sawal">Sawal jawab</a>
+      <a href="#order">How to order</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-small btn-wa" href="{e(wa_hello)}" target="_blank" rel="noopener">{WA_ICON} WhatsApp</a>
   </div>
@@ -225,21 +225,21 @@ def render(products, categories, settings, shop):
     <div class="hero-text">
       <p class="eyebrow">Handmade in Pakistan</p>
       <h1>{title_html}</h1>
-      <p class="lead">Har piece order par, khaas aap ke liye, haathon se banaya jata hai.</p>
+      <p class="lead">Every piece is made by hand, to order, just for you.</p>
     </div>
     <div class="hero-actions">
-      <a class="btn" href="#collection">Collection dekhein</a>
-      <a class="btn btn-ghost" href="{e(wa_hello)}" target="_blank" rel="noopener">WhatsApp par baat karein</a>
+      <a class="btn" href="#collection">View collection</a>
+      <a class="btn btn-ghost" href="{e(wa_hello)}" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
     <div class="fan">{hero_fan}</div>
   </div>
 </section>
 
-<section class="trust" aria-label="Hamari khasiyat">
+<section class="trust" aria-label="Why Sara's Jewelry">
   <div class="wrap">
-    <div><b>100% haath se bana</b>ek ek moti piro kar</div>
-    <div><b>Order par tayyar</b>{e(days)} din, sirf aap ke liye</div>
-    <div><b>WhatsApp par order</b>poore Pakistan mein delivery</div>
+    <div><b>100% handmade</b>every bead strung by hand</div>
+    <div><b>Made to order</b>ready in {e(days)} days, just for you</div>
+    <div><b>Order on WhatsApp</b>delivery all over Pakistan</div>
   </div>
 </section>
 {shop_cats}
@@ -247,7 +247,7 @@ def render(products, categories, settings, shop):
 <section class="block" id="collection">
   <div class="wrap">
     <div class="head">
-      <div><h2>Collection</h2><p class="sub">Photo par click karein, bari photo aur tafseel dekhein.</p></div>
+      <div><h2>Collection</h2><p class="sub">Tap a photo to see it larger, with details.</p></div>
       {chips}
     </div>
     <div class="grid">{grid}
@@ -257,26 +257,26 @@ def render(products, categories, settings, shop):
 
 <section class="block steps" id="order">
   <div class="wrap">
-    <div class="head"><h2>Order kaise karein</h2></div>
+    <div class="head"><h2>How to order</h2></div>
     <ol class="step-list">
-      <li><b>Pasand chunein</b><p>Jo piece pasand aaye us par "Order karein" dabayein.</p></li>
-      <li><b>WhatsApp message</b><p>Product ka naam aur code khud likha aayega, bas bhej dein.</p></li>
-      <li><b>Advance bhejein</b><p>{e(site["advance"] or "Advance se order pakka ho jata hai.")}</p></li>
-      <li><b>{e(days)} din mein tayyar</b><p>Haath se banne ke baad courier se aap ke ghar tak.</p></li>
+      <li><b>Pick a design</b><p>Tap "Order now" on the piece you like.</p></li>
+      <li><b>Send the WhatsApp message</b><p>The product name and code are filled in for you. Just press send.</p></li>
+      <li><b>Pay the advance</b><p>{e(site["advance"] or "An advance confirms your order.")}</p></li>
+      <li><b>Ready in {e(days)} days</b><p>Made by hand, then sent by courier to your door.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="block about" id="hamare-baare-mein">
+<section class="block about" id="about">
   <div class="wrap">
     <blockquote>"{e(tagline)}"</blockquote>
     <p>{e(about)}</p>
   </div>
 </section>
 
-<section class="block faq" id="sawal">
+<section class="block faq" id="faq">
   <div class="wrap">
-    <div class="head"><h2>Sawal jawab</h2></div>
+    <div class="head"><h2>Frequently asked questions</h2></div>
     {faq_html}
   </div>
 </section>
@@ -286,15 +286,15 @@ def render(products, categories, settings, shop):
   <div class="wrap">
     <a class="brand" href="#">{e(shop)}</a>
     <nav aria-label="Social">{social}<a href="{e(wa_hello)}" target="_blank" rel="noopener">WhatsApp</a></nav>
-    <span>© {year} {e(shop)}. Haath se bana, Pakistan mein.</span>
+    <span>© {year} {e(shop)}. Handmade in Pakistan.</span>
   </div>
 </footer>
 
-<a class="wa-float" href="{e(wa_hello)}" target="_blank" rel="noopener" aria-label="WhatsApp par baat karein">{WA_ICON}</a>
+<a class="wa-float" href="{e(wa_hello)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}</a>
 
 <dialog id="product" aria-labelledby="p-name">
   <div class="dlg">
-    <button class="close" type="button" aria-label="Band karein">×</button>
+    <button class="close" type="button" aria-label="Close">×</button>
     <img id="p-img" src="" alt="">
     <div class="dlg-body">
       <p class="cat" id="p-cat"></p>
@@ -302,7 +302,7 @@ def render(products, categories, settings, shop):
       <p class="price" id="p-price"></p>
       <p class="making" id="p-making"></p>
       <p class="code">Code: <span id="p-code"></span></p>
-      <a class="btn btn-wa" id="p-order" href="#" target="_blank" rel="noopener">{WA_ICON} WhatsApp par order karein</a>
+      <a class="btn btn-wa" id="p-order" href="#" target="_blank" rel="noopener">{WA_ICON} Order on WhatsApp</a>
       <p class="note">{e(site["advance"])}</p>
     </div>
   </div>

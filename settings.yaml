@@ -42,10 +42,10 @@ aam_hashtags: "#handmade #beadwork #beadedjewelry #handmadeinpakistan #smallbusi
 #  WEBSITE
 # -------------------------------------------------------------
 website:
-  tagline: "Haath se bani, pyaar se piroi gayi"
-  about: "Hamari har cheez ghar par, haathon se, ek ek moti piro kar banti hai. Aap order karte hain, phir hum khaas aap ke liye banate hain. Is liye har piece thora sa alag aur sirf aapka hota hai."
-  advance: "Order pakka karne ke liye advance JazzCash, Easypaisa ya bank se. Baqi raqam delivery par."
-  delivery_charges: "Delivery charges sheher ke hisaab se, order par bata diye jaate hain."
+  tagline: "Strung by hand, made with love"
+  about: "Every piece is made at home, by hand, one bead at a time. You place the order, then we make it especially for you, so every piece is a little different and only yours."
+  advance: "To confirm your order, please send an advance via JazzCash, Easypaisa or bank transfer. The rest is paid on delivery."
+  delivery_charges: "Delivery charges depend on your city and are shared when you order."
   instagram: ""             # jaise: "https://instagram.com/aapki_dukaan"
   facebook: "https://www.facebook.com/profile.php?id=61596894338323"
   link: ""                  # website ban jaye to uska link (WhatsApp preview ke liye)

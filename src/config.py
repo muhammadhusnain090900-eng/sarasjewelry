@@ -25,7 +25,7 @@ DEFAULTS = {
 }
 
 WEBSITE_DEFAULTS = {
-    "tagline": "Haath se bani, pyaar se piroi gayi",
+    "tagline": "Strung by hand, made with love",
     "about": "",
     "advance": "",
     "delivery_charges": "",
